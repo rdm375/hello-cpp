@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -e
+
+mkdir -p src
+
+# main.cpp
+cat > src/main.cpp << 'EOF'
+#include <iostream>
+
+int main() {
+    std::cout << "Hello, world! (C++17 + CMake)" << std::endl;
+    return 0;
+}
+EOF
+
+# CMakeLists.txt
+cat > CMakeLists.txt << 'EOF'
+cmake_minimum_required(VERSION 3.10)
+
+project(hello_cpp LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(hello_cpp
+    src/main.cpp
+)
+EOF
+
+echo "Project created!"
+echo "Build with:"
+echo "  mkdir build && cd build"
+echo "  cmake .."
+echo "  cmake --build ."
